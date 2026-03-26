@@ -1,0 +1,106 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f9fa;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 20px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #4285f4;
+  letter-spacing: 2px;
+}
+
+.search-wrapper {
+  position: relative;
+  width: 550px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1rem;
+  border: 1px solid #dfe1e5;
+  border-radius: 24px;
+  outline: none;
+  box-shadow: 0 1px 6px rgba(32,33,36,0.1);
+  transition: box-shadow 0.2s;
+}
+
+.search-input:focus {
+  box-shadow: 0 1px 10px rgba(32,33,36,0.25);
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  background: white;
+  border: 1px solid #dfe1e5;
+  border-top: none;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 4px 6px rgba(32,33,36,0.15);
+  list-style: none;
+  z-index: 100;
+}
+
+.suggestion-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.suggestion-item:hover { background: #f8f9fa; }
+.suggestion-item:last-child { border-radius: 0 0 24px 24px; }
+
+.icon { color: #9aa0a6; }
+
+.badge {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #9aa0a6;
+}
+
+.loader {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px; height: 18px;
+  border: 2px solid #dfe1e5;
+  border-top-color: #4285f4;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+.buttons { display: flex; gap: 12px; }
+
+.btn {
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  border: 1px solid #dfe1e5;
+  border-radius: 4px;
+  background: #f8f9fa;
+  color: #333;
+  cursor: pointer;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+.btn:hover { box-shadow: 0 1px 4px rgba(0,0,0,0.15); background: #fff; }
+
+.status { font-size: 0.85rem; color: #5f6368; }
